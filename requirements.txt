@@ -1,5 +1,0 @@
-pandas
-duckdb
-requests
-scikit-learn
-streamlit
