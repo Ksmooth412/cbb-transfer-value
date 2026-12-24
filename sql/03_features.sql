@@ -36,7 +36,13 @@ transfers_pos AS (
             ELSE 'Other'
         END AS pos_group
     FROM transfers
-    WHERE prev_min_pct >= 20 AND min_pct >= 20
+    -- Require a real prior-season sample to predict FROM. This conditions on an
+    -- input, which is a legitimate modelling choice.
+    --
+    -- Do NOT add a filter on min_pct here. min_pct is the target: filtering on it
+    -- selects the sample on the outcome, deletes every transfer who did not play,
+    -- and makes the model structurally unable to predict a bench role.
+    WHERE prev_min_pct >= 20
 )
 SELECT
     t.*,

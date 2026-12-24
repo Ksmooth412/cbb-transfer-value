@@ -1,5 +1,7 @@
 pandas
+numpy
 duckdb
 requests
 scikit-learn
 streamlit
+altair
