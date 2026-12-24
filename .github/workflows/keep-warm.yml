@@ -1,0 +1,23 @@
+name: Keep the app warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the Streamlit app
+        run: |
+          URL="https://cbb-transfer-value-5jsbv3ojzaehu67g4jflyc.streamlit.app/"
+          CODE=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 -L "$URL" || echo "000")
+          echo "$(date -u +'%Y-%m-%dT%H:%M:%SZ')  HTTP $CODE"
+          if [ "$CODE" = "000" ]; then
+            echo "could not reach the app at all"
+            exit 1
+          fi
