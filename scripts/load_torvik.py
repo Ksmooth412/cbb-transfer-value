@@ -4,7 +4,7 @@ import requests
 import pandas as pd
 import duckdb
 
-YEARS = [2022, 2023, 2024, 2025]
+YEARS = [2022, 2023, 2024, 2025, 2026]
 frames = []
 for year in YEARS:
     url = f"https://barttorvik.com/getadvstats.php?year={year}&csv=1"
